@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="160" viewBox="0 0 540 160">
+  <defs>
+    <radialGradient id="shade">
+      <stop stop-color="#0c1423" stop-opacity=".58"/>
+      <stop offset=".55" stop-color="#0e172b" stop-opacity=".29"/>
+      <stop offset="1" stop-color="#0b152a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g fill="url(#shade)">
+    <ellipse cx="271" cy="76" rx="255" ry="66" transform="rotate(8 271 76)"/>
+    <ellipse cx="305" cy="83" rx="198" ry="38" transform="rotate(5 305 83)"/>
+    <ellipse cx="89" cy="44" rx="70" ry="27"/>
+  </g>
+</svg>

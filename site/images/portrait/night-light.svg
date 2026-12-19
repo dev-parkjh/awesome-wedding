@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="763" height="1440" viewBox="0 0 763 1440" preserveAspectRatio="none">
+  <defs>
+    <!-- Carry the same cool light across the flowers and aisle at each depth. -->
+    <linearGradient id="ambient" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#4c6789"/>
+      <stop offset=".24" stop-color="#6b84a5"/>
+      <stop offset=".46" stop-color="#728aa7"/>
+      <stop offset=".65" stop-color="#96abc6"/>
+      <stop offset=".82" stop-color="#8a9fba"/>
+      <stop offset="1" stop-color="#7287a2"/>
+    </linearGradient>
+    <radialGradient id="key">
+      <stop stop-color="#fff3e9"/>
+      <stop offset=".32" stop-color="#f6f4f1" stop-opacity=".94"/>
+      <stop offset=".67" stop-color="#c9d5ea" stop-opacity=".84"/>
+      <stop offset="1" stop-color="#95abc9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#ambient)" d="M0 0h763v1440H0z"/>
+  <ellipse fill="url(#key)" cx="381.5" cy="536" rx="374" ry="450"/>
+</svg>
