@@ -1,4 +1,4 @@
-import{n as et,s as tt,m as ot,g as at,a as rt}from"./FilmPrototype-CgktLV3M.js";import"./index-pbaf8xzM.js";import"./InvitationApplication-CmgTw6np.js";const b=.007,W=.005,R=(e,w=0,m=1)=>Math.max(w,Math.min(m,Number(e)||0)),f=(e,w,m)=>e+(w-e)*m,N=(e,w,m)=>{const A=R((m-e)/(w-e));return A*A*(3-2*A)},Ie=e=>{let w=2166136261;for(const m of String(e))w=Math.imul(w^m.charCodeAt(0),16777619);return(w>>>0)/4294967295},nt=`
+import{n as et,s as tt,m as ot,g as at,a as rt}from"./FilmPrototype-CxOhiCRZ.js";import"./index-Dm_qLzfX.js";import"./InvitationApplication-BygDWK8u.js";const b=.007,W=.005,R=(e,w=0,m=1)=>Math.max(w,Math.min(m,Number(e)||0)),f=(e,w,m)=>e+(w-e)*m,N=(e,w,m)=>{const A=R((m-e)/(w-e));return A*A*(3-2*A)},Ie=e=>{let w=2166136261;for(const m of String(e))w=Math.imul(w^m.charCodeAt(0),16777619);return(w>>>0)/4294967295},nt=`
   varying vec3 vDirection;
   void main() {
     vDirection = normalize(position);
