@@ -1,0 +1,1 @@
+import{s as t}from"./trajectories-BOgoYH-g.js";import"./opening-Dtd2NdEP.js";self.onmessage=({data:f})=>{const s=t(f),e=[];for(const{track:r,bounce:o}of s.slice(1))e.push(r.buffer,o[0].buffer,o[1].buffer);self.postMessage(s,e)};

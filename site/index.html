@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#000000" />
-    <link rel="preload" href="/fonts/InvitationSans-subset.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/InvitationSerif-Regular-subset.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/InvitationSans-subset-BCh00A93.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/InvitationSerif-Regular-subset-DdQqTfA-.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="description" content="세상에서 가장 달콤한 날, 두 사람의 이야기에 초대합니다." />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ko_KR" />
@@ -20,10 +20,65 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <style>html,body,#root{min-height:100%;margin:0;background:#f3efe5}</style>
     <title>박재현♥박상은 - 결혼합니다.</title>
-    <script type="module" crossorigin src="/assets/index-xkwb5zwz.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-190HKABE.css">
+    <script id="invitation-startup">
+      // The entry module and its static imports can fail before React runs.
+      (() => {
+        let failed = false;
+        let root, observer, timer, started;
+        let remaining = 15000;
+        function stop() {
+          clearTimeout(timer);
+          observer.disconnect();
+          document.removeEventListener('error', onError, true);
+          document.removeEventListener('visibilitychange', watch);
+        }
+        function recover() {
+          stop();
+          if (root.firstElementChild) return;
+          const template = document.getElementById('invitation-startup-error');
+          root.replaceChildren(template.content.cloneNode(true));
+          root.querySelector('button').addEventListener('click', () => location.reload());
+        }
+        function onError(event) {
+          if (!event.target?.matches?.('script[type="module"][src]')) return;
+          failed = true;
+          if (root) recover();
+        }
+        function watch() {
+          clearTimeout(timer);
+          if (started !== undefined) remaining -= performance.now() - started;
+          started = undefined;
+          if (document.hidden) return;
+          started = performance.now();
+          timer = setTimeout(recover, Math.max(0, remaining));
+        }
+        document.addEventListener('error', onError, true);
+        // At interactive, the shell is parsed even if a deferred module stalls.
+        document.addEventListener('readystatechange', () => {
+          root = document.getElementById('root');
+          observer = new MutationObserver(() => {
+            if (root.firstElementChild) stop();
+          });
+          if (failed || root.firstElementChild) return recover();
+          observer.observe(root, { childList: true });
+          document.addEventListener('visibilitychange', watch);
+          watch();
+        }, { once: true });
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DCrVcZF3.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/opening-Dtd2NdEP.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Dqek1522.css">
   </head>
   <body>
     <div id="root"><!-- invitation-shell:start --><!-- invitation-shell:end --></div>
+    <template id="invitation-startup-error">
+      <main class="invitation-error">
+        <div class="invitation-error-content">
+          <p role="alert">청첩장을 불러오지 못했어요. 연결을 확인하고 다시 열어 주세요.</p>
+          <button type="button">청첩장 다시 열기</button>
+        </div>
+      </main>
+    </template>
   </body>
 </html>
